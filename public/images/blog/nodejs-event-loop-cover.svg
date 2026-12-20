@@ -1,0 +1,198 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1536 1024" width="1536" height="1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fcfbf4"/>
+      <stop offset="0.6" stop-color="#f1f6ef"/>
+      <stop offset="1" stop-color="#e6f0ec"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.52" cy="0.48" r="0.5">
+      <stop offset="0" stop-color="#d8ede3" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#d8ede3" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e3f3ec" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#cbe7dc" stop-opacity="0.45"/>
+    </linearGradient>
+    <linearGradient id="teal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1f8a74"/>
+      <stop offset="1" stop-color="#105447"/>
+    </linearGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2a9b82"/>
+      <stop offset="0.5" stop-color="#167765"/>
+      <stop offset="1" stop-color="#0f4c40"/>
+    </linearGradient>
+    <linearGradient id="cream" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fffdf7"/>
+      <stop offset="1" stop-color="#efece0"/>
+    </linearGradient>
+    <linearGradient id="ribbon" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#bfe3d3" stop-opacity="0.15"/>
+      <stop offset="0.4" stop-color="#a9d8c4" stop-opacity="0.7"/>
+      <stop offset="1" stop-color="#bfe3d3" stop-opacity="0.2"/>
+    </linearGradient>
+    <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5f9e6e"/>
+      <stop offset="1" stop-color="#2f6b4c"/>
+    </linearGradient>
+    <linearGradient id="leafLight" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9cc78a"/>
+      <stop offset="1" stop-color="#5e9a63"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#174c3e" flood-opacity="0.16"/>
+    </filter>
+    <filter id="softShadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#174c3e" flood-opacity="0.18"/>
+    </filter>
+    <filter id="blur"><feGaussianBlur stdDeviation="40"/></filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1536" height="1024" fill="url(#bg)"/>
+  <ellipse cx="800" cy="500" rx="640" ry="460" fill="url(#glow)"/>
+  <circle cx="1320" cy="140" r="180" fill="#dcefe6" opacity="0.6" filter="url(#blur)"/>
+  <circle cx="200" cy="880" r="200" fill="#e4f1e2" opacity="0.7" filter="url(#blur)"/>
+
+  <!-- Base platform -->
+  <ellipse cx="790" cy="850" rx="620" ry="92" fill="#e1ebe2" opacity="0.8"/>
+  <path d="M 200 830 C 260 760, 520 740, 790 742 C 1080 744, 1330 770, 1380 830 C 1420 880, 1190 930, 790 932 C 390 934, 150 890, 200 830 Z" fill="url(#cream)" filter="url(#shadow)"/>
+  <path d="M 200 830 C 150 890, 390 934, 790 932 C 1190 930, 1420 880, 1380 830 L 1380 856 C 1410 906, 1190 958, 790 960 C 390 962, 160 916, 200 856 Z" fill="#e4e0d2"/>
+
+  <!-- Frosted glass panels behind -->
+  <rect x="540" y="120" width="420" height="520" rx="56" fill="url(#glass)" opacity="0.7"/>
+  <rect x="930" y="230" width="330" height="430" rx="48" fill="url(#glass)" opacity="0.55"/>
+
+  <!-- Flowing ribbon with data chunks (streams) -->
+  <path d="M 120 760 C 360 640, 560 900, 820 800 S 1240 640, 1460 720" fill="none" stroke="url(#ribbon)" stroke-width="70" stroke-linecap="round"/>
+  <g fill="#167765">
+    <rect x="300" y="707" width="22" height="22" rx="5" opacity="0.55" transform="rotate(-18 311 718)"/>
+    <rect x="420" y="722" width="24" height="24" rx="5" opacity="0.7" transform="rotate(12 432 734)"/>
+    <rect x="1080" y="718" width="22" height="22" rx="5" opacity="0.7" transform="rotate(-22 1091 729)"/>
+    <rect x="1190" y="690" width="20" height="20" rx="5" opacity="0.5" transform="rotate(-14 1200 700)"/>
+    <rect x="1300" y="684" width="18" height="18" rx="4" opacity="0.35"/>
+  </g>
+  <g fill="#7cc4a8">
+    <rect x="360" y="752" width="16" height="16" rx="4" opacity="0.8"/>
+    <rect x="1140" y="742" width="16" height="16" rx="4" opacity="0.8"/>
+  </g>
+
+  <!-- Event loop ring -->
+  <g filter="url(#shadow)">
+    <circle cx="790" cy="450" r="250" fill="#f8fbf7" opacity="0.55"/>
+    <circle cx="790" cy="450" r="250" fill="none" stroke="url(#ring)" stroke-width="30"/>
+    <circle cx="790" cy="450" r="250" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="4" stroke-dasharray="2 22"/>
+  </g>
+  <!-- Direction chevrons on the ring -->
+  <g fill="none" stroke="#e9f6f0" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M -10 -12 L 6 0 L -10 12" transform="translate(915 233.5) rotate(30)"/>
+    <path d="M -10 -12 L 6 0 L -10 12" transform="translate(1040 450) rotate(90)"/>
+    <path d="M -10 -12 L 6 0 L -10 12" transform="translate(915 666.5) rotate(150)"/>
+    <path d="M -10 -12 L 6 0 L -10 12" transform="translate(665 666.5) rotate(210)"/>
+    <path d="M -10 -12 L 6 0 L -10 12" transform="translate(540 450) rotate(270)"/>
+    <path d="M -10 -12 L 6 0 L -10 12" transform="translate(665 233.5) rotate(330)"/>
+  </g>
+
+  <!-- Six phase nodes -->
+  <g filter="url(#softShadow)">
+    <rect x="735" y="168" width="110" height="64" rx="32" fill="url(#teal)"/>
+    <rect x="947" y="291" width="110" height="64" rx="32" fill="url(#cream)" stroke="#bcd9c9" stroke-width="3"/>
+    <rect x="947" y="545" width="110" height="64" rx="32" fill="url(#cream)" stroke="#bcd9c9" stroke-width="3"/>
+    <rect x="735" y="668" width="110" height="64" rx="32" fill="url(#cream)" stroke="#bcd9c9" stroke-width="3"/>
+    <rect x="523" y="545" width="110" height="64" rx="32" fill="url(#cream)" stroke="#bcd9c9" stroke-width="3"/>
+    <rect x="523" y="291" width="110" height="64" rx="32" fill="url(#cream)" stroke="#bcd9c9" stroke-width="3"/>
+  </g>
+  <!-- Node glyphs -->
+  <g stroke-linecap="round" stroke-width="6" fill="none">
+    <!-- timer -->
+    <circle cx="790" cy="200" r="15" stroke="#e9f6f0"/>
+    <path d="M 790 191 L 790 201 L 797 205" stroke="#e9f6f0"/>
+    <!-- pending -->
+    <path d="M 985 323 h 34" stroke="#5aa58b"/>
+    <!-- idle -->
+    <circle cx="992" cy="577" r="4" fill="#9fc4b0" stroke="none"/>
+    <circle cx="1002" cy="577" r="4" fill="#9fc4b0" stroke="none"/>
+    <circle cx="1012" cy="577" r="4" fill="#9fc4b0" stroke="none"/>
+    <!-- poll -->
+    <path d="M 774 700 q 16 -18 32 0" stroke="#167765"/>
+    <path d="M 782 708 q 8 -9 16 0" stroke="#167765"/>
+    <!-- check -->
+    <path d="M 564 578 l 10 10 l 20 -20" stroke="#167765"/>
+    <!-- close -->
+    <path d="M 568 314 l 20 18 M 588 314 l -20 18" stroke="#5aa58b"/>
+  </g>
+
+  <!-- Microtask hub -->
+  <g filter="url(#shadow)">
+    <ellipse cx="790" cy="492" rx="120" ry="34" fill="#cfe3d8"/>
+    <rect x="670" y="452" width="240" height="40" fill="#d9ebe1"/>
+    <ellipse cx="790" cy="452" rx="120" ry="34" fill="#e8f4ee"/>
+    <ellipse cx="790" cy="452" rx="120" ry="34" fill="none" stroke="#a9cfbd" stroke-width="2"/>
+    <ellipse cx="790" cy="418" rx="96" ry="27" fill="#1a7f6b"/>
+    <rect x="694" y="392" width="192" height="26" fill="#167765"/>
+    <ellipse cx="790" cy="392" rx="96" ry="27" fill="#2a9b82"/>
+    <ellipse cx="790" cy="392" rx="58" ry="15" fill="#5fbd9f" opacity="0.6"/>
+  </g>
+
+  <!-- Code card (left) -->
+  <g filter="url(#shadow)">
+    <rect x="150" y="250" width="330" height="290" rx="34" fill="url(#cream)"/>
+    <path d="M 184 250 H 446 A 34 34 0 0 1 480 284 V 312 H 150 V 284 A 34 34 0 0 1 184 250 Z" fill="url(#teal)"/>
+    <circle cx="192" cy="282" r="10" fill="#f4efe1"/>
+    <circle cx="224" cy="282" r="10" fill="#b9dca0"/>
+    <circle cx="256" cy="282" r="10" fill="#5fbd9f"/>
+    <g stroke-linecap="round" stroke-width="13">
+      <path d="M 190 352 H 260" stroke="#167765"/>
+      <path d="M 280 352 H 400" stroke="#b9e1cc"/>
+      <path d="M 220 390 H 330" stroke="#8fcfb6"/>
+      <path d="M 350 390 H 420" stroke="#e3c98f"/>
+      <path d="M 220 428 H 290" stroke="#b9e1cc"/>
+      <path d="M 310 428 H 380" stroke="#167765"/>
+      <path d="M 190 466 H 240" stroke="#167765"/>
+      <path d="M 190 504 H 330" stroke="#d9e8df"/>
+    </g>
+  </g>
+  <!-- Connector code card → ring -->
+  <path d="M 480 395 C 520 395, 520 380, 545 380" fill="none" stroke="#167765" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="480" cy="395" r="11" fill="#e8f4ee" stroke="#9fc4b0" stroke-width="3"/>
+
+  <!-- Worker threads (right) -->
+  <g filter="url(#shadow)">
+    <rect x="1120" y="300" width="250" height="78" rx="24" fill="url(#teal)"/>
+    <rect x="1120" y="392" width="250" height="78" rx="24" fill="url(#glass)" stroke="#b6d6c6" stroke-width="3"/>
+    <rect x="1120" y="484" width="250" height="78" rx="24" fill="url(#cream)" stroke="#d6e2d8" stroke-width="3"/>
+  </g>
+  <g stroke-linecap="round" stroke-width="11">
+    <path d="M 1160 339 H 1250" stroke="#e9f6f0"/>
+    <path d="M 1272 339 H 1320" stroke="#7fd1b4"/>
+    <path d="M 1160 431 H 1220" stroke="#167765"/>
+    <path d="M 1242 431 H 1320" stroke="#7fbfa6"/>
+    <path d="M 1160 523 H 1290" stroke="#c9dccf"/>
+  </g>
+  <circle cx="1345" cy="339" r="9" fill="#b9e1cc"/>
+  <circle cx="1345" cy="431" r="9" fill="#167765"/>
+  <circle cx="1345" cy="523" r="9" fill="#c9dccf"/>
+  <!-- Connector ring → workers -->
+  <path d="M 1057 323 C 1090 323, 1090 339, 1120 339" fill="none" stroke="#167765" stroke-width="6" stroke-linecap="round"/>
+  <path d="M 1057 577 C 1090 577, 1090 523, 1120 523" fill="none" stroke="#9fc4b0" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 12"/>
+
+  <!-- Glass marbles -->
+  <circle cx="1180" cy="800" r="40" fill="#cde9de" opacity="0.85" filter="url(#softShadow)"/>
+  <circle cx="1166" cy="786" r="12" fill="#ffffff" opacity="0.7"/>
+  <circle cx="1112" cy="830" r="22" fill="#d6ecb8" opacity="0.9" filter="url(#softShadow)"/>
+  <circle cx="1105" cy="823" r="6" fill="#ffffff" opacity="0.75"/>
+  <ellipse cx="1250" cy="842" rx="30" ry="18" fill="#f3efe2" filter="url(#softShadow)"/>
+
+  <!-- Leaves -->
+  <g>
+    <path d="M 170 250 C 120 170, 140 90, 210 40 C 250 120, 240 200, 170 250 Z" fill="url(#leaf)"/>
+    <path d="M 170 250 C 185 170, 200 110, 210 40" stroke="#e1f0e0" stroke-opacity="0.5" stroke-width="3" fill="none"/>
+    <path d="M 160 260 C 80 240, 40 180, 50 120 C 130 140, 170 190, 160 260 Z" fill="url(#leafLight)"/>
+    <path d="M 160 260 C 120 210, 80 160, 50 120" stroke="#eef6e6" stroke-opacity="0.5" stroke-width="3" fill="none"/>
+    <path d="M 190 250 C 250 190, 320 180, 370 210 C 320 270, 250 280, 190 250 Z" fill="url(#leaf)" opacity="0.92"/>
+  </g>
+  <g>
+    <path d="M 1420 690 C 1400 620, 1430 560, 1490 530 C 1500 600, 1480 650, 1420 690 Z" fill="url(#leafLight)"/>
+    <path d="M 1410 700 C 1350 690, 1320 650, 1325 600 C 1385 615, 1415 650, 1410 700 Z" fill="url(#leaf)"/>
+  </g>
+</svg>

@@ -1,8 +1,9 @@
 import Link from "next/link";
 import Image from "next/image";
-import { posts } from "../blog/posts";
+import { posts, getCover } from "../blog/posts";
 export default function JournalSection() {
   const post = posts[0];
+  const cover = getCover(post);
   return (
     <section className="section-block journal-section">
       <div className="section-shell">
@@ -22,10 +23,11 @@ export default function JournalSection() {
         <div className="journal-feature">
           <Link href={`/blog/${post.id}`} className="journal-cover">
             <Image
-              src="/images/blog/production-full-stack-cover-teal.png"
-              alt="An illustration of an application’s connected frontend, API, and data layers"
+              src={cover.src}
+              alt={cover.alt}
               fill
               sizes="(max-width: 760px) 90vw, 45vw"
+              unoptimized={cover.src.endsWith(".svg")}
             />
           </Link>
           <div className="journal-feature-copy">

@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Navbar from "../components/Navbar";
 import Footer from "../components/footer";
-import { posts } from "./posts";
+import { posts, getCover } from "./posts";
 export const metadata = {
   title: "Journal | Nipul Yansith",
   description:
@@ -45,10 +45,11 @@ export default function BlogPage() {
           <article key={post.id} className="journal-list-item">
             <Link href={`/blog/${post.id}`} className="journal-list-image">
               <Image
-                src="/images/blog/production-full-stack-cover-teal.png"
-                alt="An illustration of connected software application layers"
+                src={getCover(post).src}
+                alt={getCover(post).alt}
                 fill
                 sizes="(max-width: 760px) 90vw, 45vw"
+                unoptimized={getCover(post).src.endsWith(".svg")}
               />
             </Link>
             <div>

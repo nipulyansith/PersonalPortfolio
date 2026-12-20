@@ -1,4 +1,8 @@
+import { nodejsUnderTheHood } from "./content/nodejs-under-the-hood";
+
+// Newest first: the home page features posts[0].
 export const posts = [
+  nodejsUnderTheHood,
   {
     "id": "1",
     "title": "What Working on a Production Application Taught Me About Software Engineering",
@@ -618,6 +622,17 @@ export const posts = [
     ]
   }
 ];
+
+const defaultCover = {
+  src: "/images/blog/production-full-stack-cover-teal.png",
+  alt: "A browser interface, API node, and database connected in teal and frosted glass",
+  width: 1536,
+  height: 1024,
+};
+
+export function getCover(post) {
+  return post.cover || defaultCover;
+}
 
 export function getPost(id) {
   return posts.find((post) => post.id === String(id));

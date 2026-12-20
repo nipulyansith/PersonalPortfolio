@@ -3,9 +3,57 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Navbar from "../../components/Navbar";
 import Footer from "../../components/footer";
-import { posts, getPost } from "../posts";
+import { posts, getPost, getCover } from "../posts";
 import ArticleActions from "../_components/ArticleActions";
 import ArticleNavigation from "../_components/ArticleNavigation";
+import CodeBlock from "../_components/CodeBlock";
+import Quiz from "../_components/Quiz";
+import {
+  CallStackStepper,
+  NodeArchitecture,
+  ThreadPoolFlow,
+} from "../_components/diagrams/RuntimeDiagrams";
+import {
+  BlockingTimeline,
+  EventLoopCycle,
+  ExecutionOrder,
+} from "../_components/diagrams/EventLoopDiagrams";
+import {
+  BackpressureSim,
+  MemoryComparison,
+  WorkersVsCluster,
+} from "../_components/diagrams/ScalingDiagrams";
+import {
+  FreezeDemo,
+  PredictExecutionOrder,
+} from "../_components/diagrams/InteractiveDemos";
+
+const diagrams = {
+  NodeArchitecture,
+  ThreadPoolFlow,
+  CallStackStepper,
+  EventLoopCycle,
+  ExecutionOrder,
+  PredictExecutionOrder,
+  BlockingTimeline,
+  FreezeDemo,
+  MemoryComparison,
+  BackpressureSim,
+  WorkersVsCluster,
+};
+
+/** Renders `inline code` written with backticks inside article text. */
+function Inline({ text }) {
+  return String(text)
+    .split(/(`[^`]+`)/g)
+    .map((part, i) =>
+      part.length > 2 && part.startsWith("`") && part.endsWith("`") ? (
+        <code key={i}>{part.slice(1, -1)}</code>
+      ) : (
+        part
+      ),
+    );
+}
 
 export const dynamicParams = false;
 
@@ -37,7 +85,9 @@ function ArticleBlocks({ blocks }) {
       return (
         <Tag key={index}>
           {block.items.map((item) => (
-            <li key={item}>{item}</li>
+            <li key={item}>
+              <Inline text={item} />
+            </li>
           ))}
         </Tag>
       );
@@ -45,16 +95,71 @@ function ArticleBlocks({ blocks }) {
     if (block.type === "quote")
       return (
         <blockquote key={index}>
-          <p>{block.text}</p>
+          <p>
+            <Inline text={block.text} />
+          </p>
         </blockquote>
       );
-    if (block.type === "subheading") return <h3 key={index}>{block.text}</h3>;
+    if (block.type === "subheading")
+      return (
+        <h3 key={index}>
+          <Inline text={block.text} />
+        </h3>
+      );
     if (block.type === "note")
       return (
         <p key={index} className="blog-editor-note">
-          {block.text}
+          <Inline text={block.text} />
         </p>
       );
+    if (block.type === "code")
+      return (
+        <CodeBlock
+          key={index}
+          code={block.code}
+          language={block.language}
+          title={block.title}
+        />
+      );
+    if (block.type === "table")
+      return (
+        <div key={index} className="blog-table-wrap" tabIndex={0} role="region" aria-label={block.caption || "Comparison table"}>
+          <table className="blog-table">
+            {block.caption && <caption>{block.caption}</caption>}
+            <thead>
+              <tr>
+                {block.headers.map((header) => (
+                  <th key={header} scope="col">
+                    <Inline text={header} />
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {block.rows.map((row) => (
+                <tr key={row[0]}>
+                  {row.map((cell, i) =>
+                    i === 0 ? (
+                      <th key={i} scope="row">
+                        <Inline text={cell} />
+                      </th>
+                    ) : (
+                      <td key={i}>
+                        <Inline text={cell} />
+                      </td>
+                    ),
+                  )}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      );
+    if (block.type === "quiz") return <Quiz key={index} quizId={block.quizId} />;
+    if (block.type === "diagram") {
+      const Diagram = diagrams[block.name];
+      return Diagram ? <Diagram key={index} /> : null;
+    }
     if (block.type === "image")
       return (
         <figure key={index} className="blog-photo">
@@ -69,7 +174,11 @@ function ArticleBlocks({ blocks }) {
           {block.caption && <figcaption>{block.caption}</figcaption>}
         </figure>
       );
-    return <p key={index}>{block.text}</p>;
+    return (
+      <p key={index}>
+        <Inline text={block.text} />
+      </p>
+    );
   });
 }
 
@@ -77,6 +186,7 @@ export default async function ArticlePage({ params }) {
   const post = getPost((await params).id);
   if (!post) notFound();
   const sections = post.sections.map(({ id, label }) => ({ id, label }));
+  const cover = getCover(post);
 
   return (
     <main
@@ -102,7 +212,9 @@ export default async function ArticlePage({ params }) {
             <span aria-hidden="true">/</span>
             <span>{post.category}</span>
           </nav>
-          <p className="blog-kicker">From internship to production</p>
+          <p className="blog-kicker">
+            {post.kicker || "From internship to production"}
+          </p>
           <h1 className="mt-5 max-w-[26ch] font-sans text-[clamp(2.15rem,4.6vw,3.65rem)] font-normal leading-[1.12] tracking-tight text-[#164f42]">
             {post.title}
           </h1>
@@ -138,11 +250,12 @@ export default async function ArticlePage({ params }) {
 
         <figure className="article-cover">
           <Image
-            src="/images/blog/production-full-stack-cover-teal.png"
-            alt="A browser interface, API node, and database connected in teal and frosted glass"
-            width={1536}
-            height={1024}
+            src={cover.src}
+            alt={cover.alt}
+            width={cover.width}
+            height={cover.height}
             sizes="(max-width: 760px) 90vw, 1000px"
+            unoptimized={cover.src.endsWith(".svg")}
             priority
           />
         </figure>

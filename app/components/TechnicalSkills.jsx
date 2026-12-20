@@ -78,13 +78,16 @@ function SkillRow({ title, skills, reverse, paused }) {
     group = useRef(null);
   const [overflowing, setOverflowing] = useState(false);
   useEffect(() => {
+    const viewportEl = viewport.current;
+    const groupEl = group.current;
+    if (!viewportEl || !groupEl) return undefined;
+    // Use the elements captured at mount: the refs become null on unmount,
+    // and a ResizeObserver callback can still fire after that.
     const measure = () =>
-      setOverflowing(
-        group.current.scrollWidth > viewport.current.clientWidth + 1,
-      );
+      setOverflowing(groupEl.scrollWidth > viewportEl.clientWidth + 1);
     const observer = new ResizeObserver(measure);
-    observer.observe(viewport.current);
-    observer.observe(group.current);
+    observer.observe(viewportEl);
+    observer.observe(groupEl);
     measure();
     return () => observer.disconnect();
   }, []);
